@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 
+import studioImg from '@/assets/photos/studio-softboxes.jpg';
 import { who } from '@/shared/content';
 import { CheckIcon, CloseIcon, container, Eyebrow, Reveal, SymbolIcon } from '@/shared/design-system';
 import { duration, easing } from '@/shared/motion/tokens';
@@ -57,6 +58,20 @@ export function Who() {
             </p>
           </Reveal>
         </div>
+
+        {/* O set visto da câmera (foto CC0, ver src/assets/photos/CREDITS.md). */}
+        <Reveal as="figure" className="mt-10 md:mt-14">
+          <img
+            src={studioImg}
+            alt={who.photoAlt}
+            width={1024}
+            height={576}
+            loading="lazy"
+            decoding="async"
+            className="aspect-[4/3] w-full object-cover object-[50%_45%] sm:aspect-[16/9] lg:aspect-[21/9]"
+          />
+          <figcaption className="mt-3 label text-text-soft">{who.photoCaption}</figcaption>
+        </Reveal>
 
         {/* Campo de visão: câmera à esquerda (desktop) ou em cima (mobile) */}
         <div className="relative mt-10 md:mt-14 md:grid md:min-h-[24rem] md:grid-cols-[6rem_minmax(0,1fr)] lg:grid-cols-[9rem_minmax(0,1fr)]">

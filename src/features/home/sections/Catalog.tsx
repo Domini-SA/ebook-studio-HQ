@@ -1,12 +1,24 @@
 import { motion } from 'motion/react';
 import { useState } from 'react';
 
+import daylightImg from '@/assets/photos/daylight-window.jpg';
+import facesImg from '@/assets/photos/faces-softbox.jpg';
+import interviewsImg from '@/assets/photos/cinema-camera.jpg';
+import productsImg from '@/assets/photos/product-watch.jpg';
 import type { Symbol } from '@/shared/catalog';
 import { ebooks } from '@/shared/content';
 import { cn, Eyebrow, Lines, Reveal, Section, SetupRow, SymbolPaths } from '@/shared/design-system';
 import { useDraw } from '@/shared/motion/useDraw';
 
 type ZoneId = (typeof ebooks.zones)[number]['id'];
+
+/** Foto de cada zona (CC0, ver src/assets/photos/CREDITS.md): o resultado que a planta da zona produz. */
+const ZONE_PHOTO: Record<ZoneId, { src: string; width: number; height: number; position: string }> = {
+  faces: { src: facesImg, width: 683, height: 1024, position: 'object-[50%_25%]' },
+  products: { src: productsImg, width: 1024, height: 683, position: 'object-[45%_50%]' },
+  daylight: { src: daylightImg, width: 1024, height: 683, position: 'object-[40%_50%]' },
+  interviews: { src: interviewsImg, width: 1024, height: 683, position: 'object-[45%_45%]' },
+};
 
 /** Onde cada peça fica dentro de uma zona (caixa 220 × 160). Peças repetidas andam para a direita. */
 const ZONE_SPOT: Record<Symbol, [number, number]> = {
@@ -90,6 +102,15 @@ function BookPlan({ zone, onZone }: { zone: ZoneId | null; onZone: (z: ZoneId | 
                 zone === z.id && 'bg-bg-deep',
               )}
             >
+              <img
+                src={ZONE_PHOTO[z.id].src}
+                alt={z.photoAlt}
+                width={ZONE_PHOTO[z.id].width}
+                height={ZONE_PHOTO[z.id].height}
+                loading="lazy"
+                decoding="async"
+                className={cn('mb-3 aspect-[3/2] w-full object-cover', ZONE_PHOTO[z.id].position)}
+              />
               <span className="block label text-highlight">{z.name}</span>
               <span className="block label">{z.meta}</span>
               <ZoneDrawing symbols={z.symbols} />
